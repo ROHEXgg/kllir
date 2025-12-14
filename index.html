@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS-машинка с домом</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #87CEEB 60%, #2E8B57 40%);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .scene {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+        
+        /* Солнце */
+        .sun {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #FFD700, #FF8C00);
+            border-radius: 50%;
+            top: 30px;
+            right: 100px;
+            box-shadow: 0 0 40px #FFA500;
+        }
+        
+        /* Облака */
+        .cloud {
+            position: absolute;
+            background-color: white;
+            border-radius: 50px;
+            opacity: 0.8;
+        }
+        
+        .cloud:nth-child(1) {
+            width: 120px;
+            height: 40px;
+            top: 60px;
+            left: 10%;
+        }
+        
+        .cloud:nth-child(2) {
+            width: 90px;
+            height: 30px;
+            top: 100px;
+            left: 60%;
+        }
+        
+        .cloud:nth-child(3) {
+            width: 150px;
+            height: 50px;
+            top: 150px;
+            left: 40%;
+        }
+        
+        /* Дорога */
+        .road {
+            position: absolute;
+            width: 100%;
+            height: 120px;
+            background-color: #333;
+            bottom: 0;
+            border-top: 5px solid #555;
+        }
+        
+        .road-line {
+            position: absolute;
+            width: 100%;
+            height: 5px;
+            background: repeating-linear-gradient(
+                to right,
+                #FFD700 0px,
+                #FFD700 20px,
+                transparent 20px,
+                transparent 40px
+            );
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        /* Машинка */
+        .car-container {
+            position: absolute;
+            bottom: 60px;
+            left: 0;
+            width: 200px;
+            height: 80px;
+            animation: drive 5s ease-out forwards;
+        }
+        
+        /* Кузов машинки */
+        .car-body {
+            position: absolute;
+            width: 200px;
+            height: 60px;
+            background-color: #FF4500;
+            border-radius: 20px 20px 0 0;
+            bottom: 0;
+        }
+        
+        /* Верхняя часть машины */
+        .car-top {
+            position: absolute;
+            width: 140px;
+            height: 40px;
+            background-color: #FF4500;
+            border-radius: 15px 15px 0 0;
+            bottom: 60px;
+            left: 30px;
+        }
+        
+        /* Окна */
+        .window {
+            position: absolute;
+            background-color: #87CEEB;
+        }
+        
+        .front-window {
+            width: 60px;
+            height: 25px;
+            border-radius: 10px 0 0 0;
+            right: 10px;
+            top: 5px;
+        }
+        
+        .rear-window {
+            width: 50px;
+            height: 25px;
+            border-radius: 0 10px 0 0;
+            left: 10px;
+            top: 5px;
+        }
+        
+        /* Фары */
+        .headlight {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #FFD700;
+            border-radius: 50%;
+            top: 20px;
+        }
+        
+        .headlight.front {
+            right: 10px;
+        }
+        
+        .headlight.rear {
+            left: 10px;
+        }
+        
+        /* Колеса */
+        .wheel {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #222;
+            border-radius: 50%;
+            bottom: -10px;
+            border: 5px solid #444;
+            animation: wheel-rotate 0.8s linear infinite;
+        }
+        
+        .wheel.front {
+            right: 30px;
+        }
+        
+        .wheel.rear {
+            left: 30px;
+        }
+        
+        .wheel::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #666;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        /* Дом в начале (слева) */
+        .house {
+            position: absolute;
+            bottom: 120px;
+            left: 10%;
+            transform: translateX(0);
+            z-index: 1;
+        }
+        
+        .house-body {
+            width: 150px;
+            height: 120px;
+            background-color: #FFE4B5;
+            position: relative;
+            border: 2px solid #8B4513;
+        }
+        
+        .house-roof {
+            width: 180px;
+            height: 70px;
+            background-color: #8B4513;
+            position: absolute;
+            top: -70px;
+            left: -15px;
+            clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+        }
+        
+        .house-door {
+            width: 40px;
+            height: 70px;
+            background-color: #8B4513;
+            position: absolute;
+            bottom: 0;
+            left: 55px;
+        }
+        
+        .door-knob {
+            width: 8px;
+            height: 8px;
+            background-color: #FFD700;
+            border-radius: 50%;
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .window-square {
+            width: 40px;
+            height: 40px;
+            background-color: #87CEEB;
+            border: 2px solid #8B4513;
+            position: absolute;
+            top: 30px;
+        }
+        
+        .window-left {
+            left: 10px;
+        }
+        
+        .window-right {
+            right: 10px;
+        }
+        
+        .window-cross {
+            position: absolute;
+            background-color: #8B4513;
+        }
+        
+        .window-cross.horizontal {
+            width: 100%;
+            height: 2px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .window-cross.vertical {
+            width: 2px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Труба дома */
+        .house-chimney {
+            width: 25px;
+            height: 50px;
+            background-color: #A0522D;
+            position: absolute;
+            right: 20px;
+            top: -90px;
+            z-index: 2;
+        }
+        
+        /* Анимация движения машинки */
+        @keyframes drive {
+            0% {
+                left: -200px;
+            }
+            100% {
+                left: calc(100% - 250px);
+            }
+        }
+        
+        /* Анимация вращения колес */
+        @keyframes wheel-rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <!-- Солнце -->
+        <div class="sun"></div>
+        
+        <!-- Облака -->
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+        
+        <!-- Дом в начале (слева) -->
+        <div class="house">
+            <div class="house-chimney"></div>
+            <div class="house-roof"></div>
+            <div class="house-body">
+                <div class="house-door">
+                    <div class="door-knob"></div>
+                </div>
+                <div class="window-square window-left">
+                    <div class="window-cross horizontal"></div>
+                    <div class="window-cross vertical"></div>
+                </div>
+                <div class="window-square window-right">
+                    <div class="window-cross horizontal"></div>
+                    <div class="window-cross vertical"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Дорога -->
+        <div class="road">
+            <div class="road-line"></div>
+        </div>
+        
+        <!-- Машинка -->
+        <div class="car-container">
+            <div class="car-body"></div>
+            <div class="car-top">
+                <div class="window front-window"></div>
+                <div class="window rear-window"></div>
+                <div class="headlight front"></div>
+                <div class="headlight rear"></div>
+            </div>
+            <div class="wheel front"></div>
+            <div class="wheel rear"></div>
+        </div>
+    </div>
+</body>
+</html>
